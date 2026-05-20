@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Enums;
+
+enum PayrollEventTypeEnum: string
+{
+    case SALARY_RUN = 'salary_run';
+
+    case ONBOARDING = 'onboarding';
+
+    case STATUS_CHANGE = 'status_change';
+}

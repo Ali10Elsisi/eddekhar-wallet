@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Enums;
+
+enum PayrollEventStatusEnum: string
+{
+    case PROCESSED = 'processed';
+
+    case FAILED = 'failed';
+}

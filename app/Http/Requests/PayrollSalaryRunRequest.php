@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+
 class PayrollSalaryRunRequest extends FormRequest
 {
     /**
@@ -12,7 +13,7 @@ class PayrollSalaryRunRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,6 +25,38 @@ class PayrollSalaryRunRequest extends FormRequest
     {
         return [
             //
+            'external_event_id' => [
+
+                'required',
+
+                'string',
+            ],
+
+            'employee_id' => [
+
+                'required',
+
+                'exists:employees,id',
+            ],
+
+            'amount' => [
+
+                'required',
+
+                'numeric',
+
+                'gt:0',
+            ],
+
+            'currency' => [
+
+                'required',
+
+                'string',
+
+                'size:3',
+            ],
+
         ];
     }
 }

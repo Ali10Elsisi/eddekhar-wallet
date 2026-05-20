@@ -57,3 +57,107 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 # eddekhar-wallet
+
+# Employee Wallet Service
+
+A Laravel-based wallet and payroll integration service built for backend engineering assessment.
+
+---
+
+# Features
+
+- Employee management
+- Multi-wallet support
+- Wallet credit/debit
+- Wallet-to-wallet transfer
+- Payroll integration
+- Async withdrawal processing
+- Transaction history
+- Pagination & filtering
+- Queue jobs
+- Idempotency support
+- Health check endpoint
+
+---
+
+# Tech Stack
+
+- PHP 8.4
+- Laravel 13
+- MySQL
+- Laravel Queues
+- PHPUnit
+
+---
+
+# Installation
+
+```bash
+composer install
+
+cp .env.example .env
+
+php artisan key:generate
+
+php artisan migrate
+php artisan queue:work
+php artisan serve
+
+
+## Architecture Decisions
+
+- Used DB transactions for consistency
+- Used lockForUpdate to prevent race conditions
+- Used held_balance for pending withdrawals
+- Used queues for async bank processing
+
+---
+
+#Architecture Decisions
+Database Transactions
+
+Used DB::transaction() to ensure data consistency during:
+
+Credits
+Debits
+Transfers
+Withdrawals
+Payroll processing
+
+
+
+#Row Locking
+Used lockForUpdate() to prevent race conditions and double spending.
+
+
+#Held Balance
+held_balance is used for pending withdrawals before bank confirmation.
+
+#Queue Jobs
+Withdrawal processing is async using Laravel queues.
+
+
+#Postman Collection
+
+Postman collection included in project root.
+
+#Testing
+
+Run tests:
+php artisan test
+
+## Assumptions
+
+- Same-currency transfers only
+- One salary wallet per employee
+- Bank integration is mocked
+
+---
+
+## Future Improvements
+
+- Kafka integration
+- Event sourcing
+- Distributed locks
+- FX support
+- Audit logs

@@ -1,0 +1,59 @@
+services:
+  app:
+    container_name: eddekhar-wallet-app
+    build:
+      context: .
+      dockerfile: .docker/apache/Dockerfile
+    volumes:
+      - .:/var/www/html
+      - ./.docker/vhost.conf:/etc/apache2/sites-enabled/apache.conf
+    ports:
+      - "8040:80"
+    environment:
+      VIRTUAL_HOST: eddekhar-wallet.local
+    depends_on:
+      - mysql
+    networks:
+      - eddekhar-wallet-network
+
+  mysql:
+    container_name: eddekhar-wallet-mysql
+    build:
+      context: .
+      dockerfile: .docker/mysql/Dockerfile
+    ports:
+      - "3325:3306"
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: eddekhar_wallet
+    volumes:
+      - eddekhar-wallet-db-data:/var/lib/mysql
+    networks:
+      - eddekhar-wallet-network
+
+  phpmyadmin:
+    container_name: eddekhar-wallet-phpmyadmin
+    build:
+      context: .
+      dockerfile: .docker/phpmyadmin/Dockerfile
+    depends_on:
+      - mysql
+    ports:
+      - "8030:80"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: root
+      PMA_HOST: mysql
+      USER: root
+    networks:
+      - eddekhar-wallet-network
+
+networks:
+  eddekhar-wallet-network:
+    driver: bridge
+
+volumes:
+  eddekhar-wallet-db-data:
